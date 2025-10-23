@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+/* Resetting default styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Fullscreen layout */
+html, body {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url('/static/images/body.jpg'); /* Background image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: 'Orbitron', sans-serif;
+  color: #F6F6F6;
+}
+
+/* Glassmorphism container */
+.container {
+  background: rgba(255, 255, 255, 0.2); /* Glass effect */
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  width: 800px;
+  max-width: 90%;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Header styling */
+h1 {
+  font-size: 3rem;
+  margin-bottom: 30px;
+  color: #FFFFFF;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Tic Tac Toe board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px auto;
+  justify-content: center;
+  max-width: 300px;
+}
+
+.cell {
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  backdrop-filter: blur(10px) saturate(150%);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  font-size: 2rem;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+}
+
+.cell:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.cell.taken {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Winner display */
+.winner {
+  margin-top: 20px;
+  font-size: 1.8rem;
+  color: #50FA7B;
+  font-weight: bold;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Action buttons */
+.actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.reset, .menu {
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(135deg, #FF4B4B, #D93636);
+  color: #F6F6F6;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  width: 180px;
+}
+
+.reset:hover, .menu:hover {
+  background: linear-gradient(135deg, #FF6A6A, #FF4B4B);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(255, 75, 75, 0.8), 0 20px 40px rgba(255, 75, 75, 0.5);
+}

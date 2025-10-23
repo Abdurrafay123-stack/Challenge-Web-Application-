@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='menu.css') }}">
+</head>
+<body>
+    <div class="main">
+        <h1>SELECT A GAME TO PLAY</h1>
+        <a href="/rps"><button>Rock Paper Scissors</button></a>
+        <a href="/ttt"><button>Tic Tac Toe</button></a>
+        <a href="/hm"><button>Hangman</button></a>
+        <!-- Add inside your menu.html buttons area -->
+<a href="{{ url_for('rps_leaderboard') }}" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded m-2">
+    RPS Leaderboard
+</a>
+
+<a href="{{ url_for('scoreboard') }}" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded m-2">
+    Your Stats
+</a>
+
+        
+    </div>
+  
+
+</body>
+</html>

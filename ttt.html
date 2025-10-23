@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="/static/ttt.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Tic Tac Toe</h1>
+
+        <!-- Game Board -->
+        <div class="board">
+            {% for i in range(9) %}
+                <form method="POST" action="/ttt/play" style="margin: 0; padding: 0;">
+                    <input type="hidden" name="cell" value="{{ i }}">
+                    <button type="submit" class="cell {% if board[i] %}taken{% endif %}">
+                        {{ board[i] }}
+                    </button>
+                </form>
+            {% endfor %}
+        </div>
+
+        <!-- Display Winner -->
+        {% if winner %}
+        <div class="winner">
+            {{ winner }} wins!
+        </div>
+        {% endif %}
+
+        <!-- Reset and Menu Buttons -->
+        <div class="actions">
+            <a href="/ttt/reset"><button class="reset">Reset Game</button></a>
+            <a href="/home"><button class="menu">Menu</button></a>
+        </div>
+    </div>
+</body>
+</html>

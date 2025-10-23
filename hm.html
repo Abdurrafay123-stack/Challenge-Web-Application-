@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hangman</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='hm.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <h1>Hangman</h1>
+
+    <p class="word">Word: {{ word_display }}</p>
+    <p class="guesses">Guesses: {{ guesses }}</p>
+    <p class="remaining">Remaining Attempts: {{ remaining_attempts }}</p>
+
+    {% if game_over %}
+      <h2 class="game-over">{{ "You Win!" if winner else "You Lose!" }}</h2>
+      <p>The word was: {{ session['word'] }}</p>
+      <a href="/hm/reset" class="reset">Play Again</a>
+       <a href="{{ url_for('home') }}" class="reset">
+        Back to Menu
+    </a>
+    {% else %}
+      <form method="post" action="/hm/play" class="input-section">
+        <label for="letter">Enter a letter:</label>
+        <input type="text" id="letter" name="letter" maxlength="1" required autofocus />
+        <button type="submit" class="game-button">Guess</button>
+      </form>
+    {% endif %}
+  </div>
+</body>
+</html>

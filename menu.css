@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+/* Resetting default margins and paddings */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Basic body styling */
+body {
+  background-image: url('/static/images/body.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 100%;
+  height: 100%;
+  font-family: 'Orbitron', sans-serif;
+  color: #F6F6F6;
+  line-height: 1.6;
+  overflow: hidden;
+}
+
+.main {
+  background: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px; 
+  height: 500px;
+  width: 800px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Styling for heading */
+.main h1 {
+  font-size: 36px;
+  color: #FFFFFF;
+  margin-bottom: 20px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); /* Add shadow for better visibility */
+  letter-spacing: 2px; /* Slight spacing for elegance */
+}
+
+/* Styling for buttons */
+button {
+  font-family: 'Orbitron', sans-serif;
+  background: linear-gradient(135deg, #1D1A40, #3D348B); /* Subtle gradient for depth */
+  color: #F6F6F6;
+  border: none;
+  padding: 15px 30px;
+  margin: 10px;
+  border-radius: 75px;
+  font-size: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  width: 400px;
+  height: 100px;
+  box-shadow: 0 5px 15px rgba(187, 134, 252, 0.6), 0 10px 30px rgba(187, 134, 252, 0.3);
+}
+
+/* Button hover effect */
+button:hover {
+  background: linear-gradient(135deg, #9B72CC, #C084FC); /* Lighter gradient on hover */
+  transform: translateY(-5px) scale(1.05); /* Lift and zoom effect */
+  box-shadow: 0 10px 20px rgba(187, 134, 252, 0.8), 0 20px 40px rgba(187, 134, 252, 0.5);
+}
+
+/* button links */
+a {
+  text-decoration: none;
+}
+
+/* animation for main container */
+.main:hover {
+  animation: pulse 5s infinite ease-in-out; /* Subtle pulse animation */
+}
+
+/* animation */
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4);
+  }
+}
